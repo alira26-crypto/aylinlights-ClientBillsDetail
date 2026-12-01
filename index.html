@@ -814,10 +814,11 @@ async function waImg(){const b=await billBlob();if(await picOut(b,fname(),$('cp'
    card.innerHTML='<div style="font-family:PopB,sans-serif;color:#1a1712;font-size:15px;margin-bottom:2px">💳 Pay this bill</div>'
     +'<div style="color:#8a7a56;font-size:12.5px;margin-bottom:8px">Balance due: <b style="color:#b5121b">Rs '+bal.toLocaleString('en-PK')+'</b></div>'
     +(pay.title?'<div style="font-family:PopM,sans-serif;color:#2a2318;font-size:13.5px;margin-bottom:6px">'+_e(pay.title)+'</div>':'')
-    +'<img src="'+pay.qr+'" alt="Payment QR" style="width:52mm;max-width:220px;height:auto;border-radius:10px;border:1px solid #eee">'
-    +'<div style="color:#6b5e3a;font-size:12px;margin-top:6px">Scan the QR with your bank or wallet app to pay</div>';
+    +'<img id="aylqrimg" src="'+pay.qr+'" alt="Payment QR" style="width:52mm;max-width:220px;height:auto;border-radius:10px;border:1px solid #eee;cursor:pointer">'
+    +'<div style="color:#6b5e3a;font-size:12px;margin-top:6px">Scan the QR, or tap <b>Save QR</b> and upload it in your bank / wallet app to pay</div>'+'<button id="aylsaveqr" style="margin-top:10px;font-family:PopM,sans-serif;font-size:13px;background:#1e7a46;color:#fff;border:none;border-radius:8px;padding:9px 18px;cursor:pointer">💾 Save QR to your phone</button>';
    var pg=document.getElementById('pg');
    if(pg&&pg.parentNode){pg.parentNode.insertBefore(card,pg.nextSibling)}else{document.body.appendChild(card)}
+   var _dl=function(){try{var a=document.createElement('a');var ext=/image.jpe?g/.test(pay.qr.slice(0,25))?'jpg':'png';a.href=pay.qr;a.download='aylin-payment-qr.'+ext;document.body.appendChild(a);a.click();a.remove();}catch(e){}};var _b=document.getElementById('aylsaveqr');if(_b)_b.addEventListener('click',_dl);var _im=document.getElementById('aylqrimg');if(_im)_im.addEventListener('click',_dl);
   }catch(e){}
  }
  function go(){setTimeout(aylPay,700)}
